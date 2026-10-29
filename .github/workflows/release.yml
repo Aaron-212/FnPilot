@@ -86,6 +86,7 @@ jobs:
             "build/artifacts/FnPilot-${{ steps.release_tag.outputs.safe_tag }}-adhoc.zip"
 
       - name: Attest build artifact
+        id: attest
         uses: actions/attest@v4
         with:
           subject-path: build/artifacts/FnPilot-${{ steps.release_tag.outputs.safe_tag }}-adhoc.zip
@@ -102,9 +103,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ steps.release_tag.outputs.tag }}
           RELEASE_ASSET_TAG: ${{ steps.release_tag.outputs.safe_tag }}
+          RELEASE_NOTES: |
+            Ad-hoc signed FnPilot app bundle built with Release optimization. This build is not notarized.
+
+            Build attestation: ${{ steps.attest.outputs.attestation-url }}
         run: |
           gh release create "$RELEASE_TAG" \
             "build/artifacts/FnPilot-${RELEASE_ASSET_TAG}-adhoc.zip" \
             --title "$RELEASE_TAG" \
-            --notes "Ad-hoc signed FnPilot app bundle built with Release optimization. This build is not notarized." \
+            --notes "$RELEASE_NOTES" \
             --draft
