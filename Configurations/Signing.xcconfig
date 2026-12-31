@@ -1,0 +1,11 @@
+// Default open-source signing and identifier settings.
+// For local development or release signing, copy Signing.Local.xcconfig.example
+// to Signing.Local.xcconfig (git-ignored) and set your own team and bundle identifier.
+
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM =
+CODE_SIGN_IDENTITY[sdk=macosx*] = -
+
+APP_BUNDLE_IDENTIFIER = com.aaron212.fnpilot
+
+#include? "Signing.Local.xcconfig"

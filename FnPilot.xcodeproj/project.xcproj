@@ -1,8 +1,8 @@
 {
   "default-configuration": "Release",
   "configurations": [
-    "Debug",
-    "Release",
+    { "name": "Debug", "file": "Configurations/Signing.xcconfig" },
+    { "name": "Release", "file": "Configurations/Signing.xcconfig" },
   ],
   "localizations": {
     "development": "en",
@@ -32,6 +32,13 @@
       "children": [
         { "path": "<PRODUCTS>/FnPilot.app", "id": "8DA98E992FBB71E0007915E0", "type": "wrapper.application", "index": false },
       ],
+    }, {
+      "kind": "group",
+      "path": "Configurations",
+      "children": [
+        { "path": "Signing.xcconfig" },
+        { "path": "Signing.Local.xcconfig.example" },
+      ],
     },
   ],
   "targets": [
@@ -48,11 +55,9 @@
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "FnPilot",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
-        "CODE_SIGN_STYLE": "Automatic",
         "COMBINE_HIDPI_IMAGES": "YES",
         "CURRENT_PROJECT_VERSION": "1",
         "DEAD_CODE_STRIPPING": "YES",
-        "DEVELOPMENT_TEAM": "",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
         "ENABLE_PREVIEWS": "YES",
@@ -69,9 +74,8 @@
         ],
         "MACOSX_DEPLOYMENT_TARGET": "26.0",
         "MARKETING_VERSION": "0.1.0",
-        "PRODUCT_BUNDLE_IDENTIFIER": "com.aaron212.fnpilot",
+        "PRODUCT_BUNDLE_IDENTIFIER": "$(APP_BUNDLE_IDENTIFIER)",
         "PRODUCT_NAME": "$(TARGET_NAME)",
-        "REGISTER_APP_GROUPS": "YES",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
         "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
@@ -117,7 +121,6 @@
     "DEAD_CODE_STRIPPING": "YES",
     "DEBUG_INFORMATION_FORMAT[config=Debug]": "dwarf",
     "DEBUG_INFORMATION_FORMAT[config=Release]": "dwarf-with-dsym",
-    "DEVELOPMENT_TEAM": "4WG9P84KNJ",
     "ENABLE_NS_ASSERTIONS[config=Release]": "NO",
     "ENABLE_STRICT_OBJC_MSGSEND": "YES",
     "ENABLE_TESTABILITY[config=Debug]": "YES",

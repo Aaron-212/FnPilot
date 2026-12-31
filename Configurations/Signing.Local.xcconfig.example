@@ -1,0 +1,8 @@
+// Copy this file to Configurations/Signing.Local.xcconfig (git-ignored)
+// and fill in your Apple Developer Team ID and globally unique bundle identifier.
+
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+CODE_SIGN_IDENTITY[sdk=macosx*] = Apple Development
+
+// Replace with a bundle identifier registered to your Apple Developer team:
+APP_BUNDLE_IDENTIFIER = com.example.fnpilot

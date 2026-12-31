@@ -21,7 +21,7 @@ FnPilot is a spiritual successor to Fluor, a macOS utility with a similar goal. 
 ## Requirements
 
 - macOS 26.0 or later, Apple Silicon or Intel processors are supported.
-- Xcode with support for the configured macOS SDK.
+- Xcode 27 or later (JSON-based `.xcproj`) with support for the configured macOS SDK.
 
 FnPilot is a native SwiftUI app and uses AppKit, IOKit, Observation, ServiceManagement, etc.
 It has no external or 3rd party package dependencies.
@@ -35,6 +35,18 @@ You can also build from the command line:
 ```sh
 xcodebuild -project FnPilot.xcodeproj -scheme FnPilot -configuration Debug build
 ```
+
+### Code Signing for Local Builds
+
+Default signing settings live in `Configurations/Signing.xcconfig` with no hardcoded development team so ad-hoc macOS builds work out of the box.
+
+To sign with your Apple Developer team or produce signed local builds without modifying tracked project files:
+
+```sh
+cp Configurations/Signing.Local.xcconfig.example Configurations/Signing.Local.xcconfig
+```
+
+Then edit `Configurations/Signing.Local.xcconfig` (git-ignored) with your Apple Developer Team ID and bundle identifier.
 
 ## Release Downloads
 
