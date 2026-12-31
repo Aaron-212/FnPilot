@@ -50,6 +50,7 @@ struct FnPilotApp: App {
         } label: {
             MenuBarIcon(modeController: modeController)
         }
+        .menuBarExtraStyle(.window)
     }
 }
 

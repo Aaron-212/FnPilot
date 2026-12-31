@@ -37,7 +37,7 @@ final class ForegroundTargetObserver {
             options: [.initial, .new]
         ) { [weak self] _, _ in
             DispatchQueue.main.async {
-                self?.refresh()
+                self?.handleFrontmostApplicationChange()
             }
         }
     }
@@ -47,7 +47,20 @@ final class ForegroundTargetObserver {
     }
 
     func refresh() {
-        let target = Self.target(for: NSWorkspace.shared.frontmostApplication)
+        let frontmostApplication = NSWorkspace.shared.frontmostApplication
+        if frontmostApplication != .current {
+            target = Self.target(for: frontmostApplication)
+        }
+        onTargetChange(target)
+    }
+
+    private func handleFrontmostApplicationChange() {
+        let frontmostApplication = NSWorkspace.shared.frontmostApplication
+        guard frontmostApplication != .current else {
+            return
+        }
+
+        let target = Self.target(for: frontmostApplication)
         self.target = target
         onTargetChange(target)
     }
